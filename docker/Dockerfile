@@ -2,7 +2,7 @@ FROM        openjdk:8-alpine
 
 # Can set version arguments with --build-arg when calling 'docker build'
 ARG         VERSION
-ARG         DB_VERSION
+ARG         DB_VERSION=1.9.3
 
 RUN         apk update && apk add --no-cache \
                 bash \

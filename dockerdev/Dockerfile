@@ -27,11 +27,9 @@ RUN         curl -s https://api.github.com/repos/ConfigHubPub/ConfigHubPlatform/
             && rm confighub-*.tar.gz \
             && mv confighub-* confighub
 
-RUN         curl -s https://api.github.com/repos/ConfigHubPub/Database-Manager/releases/latest \
-               | grep browser_download_url \
-               | grep -o http.*\.jar \
-               | wget -O ConfigHubDBManager.jar -qi -
-            # Gets the latest Database-Manager release .jar from github
+ARG         DB_VERSION=1.9.3
+RUN         wget -O ConfigHubDBManager.jar -q \
+               https://github.com/ConfigHubPub/Database-Manager/releases/download/v${DB_VERSION}/ConfigHubDBManager-${DB_VERSION}.jar
 
 COPY        ./docker/layer /
 COPY        ./dockerdev/layer /
