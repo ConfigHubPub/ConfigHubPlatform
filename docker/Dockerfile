@@ -1,4 +1,4 @@
-FROM        openjdk:8-alpine
+FROM        eclipse-temurin:8-jre-alpine
 
 # Can set version arguments with --build-arg when calling 'docker build'
 ARG         VERSION
@@ -8,10 +8,10 @@ RUN         apk update && apk add --no-cache \
                 bash \
                 curl \
                 gettext \
-                py-pip \
-                python \
+                py3-pip \
+                python3 \
                 wget \
-            && pip install supervisor \
+            && pip3 install --break-system-packages supervisor \
             && mkdir /var/log/supervisord \
             # Fetch latest tagged versions if not specified
             && if [ -z $VERSION ]; then VERSION=$(curl -s https://api.github.com/repos/ConfigHubPub/ConfigHubPlatform/releases/latest | grep tag_name | grep -oe '[\.0-9]*'); fi \
